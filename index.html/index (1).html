@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfólio Diego Rocha</title>
+<meta name="description" content="Portfólio de Diego Henrique Albano Rocha, estudante de Ciência da Computação, com projetos em JavaScript, Python e PHP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#topo">diego<span>.js</span></a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#contato" id="nav-contato" hidden>Contato</a>
+    </nav>
+    <button class="theme-btn" id="tema" type="button" aria-label="Alternar tema">Tema</button>
+  </div>
+</header>
+
+<main id="topo">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <p class="label">Ciência da Computação · Faculdades Doctum de Caratinga</p>
+        <h1>Diego Henrique Albano Rocha</h1>
+        <p class="lead">Estudante de Ciência da Computação que aprende construindo. Aqui estão meus projetos em JavaScript, Python e PHP, do navegador ao banco de dados.</p>
+        <div class="actions">
+          <a class="btn" href="#projetos">Ver projetos</a>
+        </div>
+      </div>
+      <div class="code-card" aria-label="Trecho de código que descreve o autor">
+        <div class="code-top"><i></i><i></i><i></i><span>sobre-mim.js</span></div>
+<pre><code><span class="k">const</span> diego = {
+  nome: <span class="s">"Diego Henrique Albano Rocha"</span>,
+  curso: <span class="s">"Ciência da Computação"</span>,
+  faculdade: <span class="s">"Doctum Caratinga"</span>,
+  foco: [<span class="s">"JavaScript"</span>, <span class="s">"Python"</span>, <span class="s">"PHP"</span>, <span class="s">"SQL"</span>],
+  aprendendo: <span class="n">true</span>,
+};
+
+<span class="c">// saída no console</span>
+console.log(diego.nome);
+<span class="c">&gt; Diego Henrique Albano Rocha</span></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <section id="sobre">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">// sobre</span>
+        <h2>Aprendo escrevendo código que roda no navegador</h2>
+      </div>
+      <div class="about">
+        <div class="about-text">
+          <p>Estudo Ciência da Computação nas Faculdades Doctum de Caratinga. JavaScript é a linguagem em que mais pratico, porque o resultado aparece na hora na tela e isso ajuda a entender o que cada linha faz. Também trabalho com Python, PHP e SQL.</p>
+          <p>Gosto de ligar o que vejo em aula ao que consigo construir: a lógica de programação virou jogos e pequenas ferramentas do dia a dia.</p>
+        </div>
+        <div class="skills" id="skills"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projetos">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">// projetos</span>
+        <h2>Projetos</h2>
+        <p>Em JavaScript, Python e PHP. Abra "Ver trecho de código" para ler a parte central de cada um.</p>
+      </div>
+      <div class="filters" id="filtros" role="group" aria-label="Filtrar projetos"></div>
+      <div class="grid" id="projetos-grid"></div>
+    </div>
+  </section>
+
+  <section id="contato" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">// contato</span>
+        <h2>Vamos conversar</h2>
+        <p>Aberto a estágio, projetos em conjunto e feedback sobre o meu código.</p>
+      </div>
+      <div class="contact-links" id="contato-links"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Diego Henrique Albano Rocha</span>
+    <span id="rodape-ano">Portfólio</span>
+  </div>
+</footer>
+
+<script>
+/* Dados editáveis do portfólio */
+const perfil = {
+  github: "",     // exemplo: "https://github.com/seu-usuario"
+  linkedin: "",   // exemplo: "https://www.linkedin.com/in/seu-perfil"
+  email: ""       // exemplo: "voce@exemplo.com"
+};
+
+const habilidades = [
+  { grupo: "Linguagens", itens: ["JavaScript (ES6+)", "Python", "PHP", "SQL", "HTML", "CSS"] },
+  { grupo: "Na prática", itens: ["DOM e eventos", "fetch e APIs", "localStorage", "Funções e arrays"] },
+  { grupo: "Ferramentas", itens: ["Git e GitHub", "VS Code", "DevTools"] },
+  { grupo: "Na faculdade", itens: ["Lógica de programação", "Sistemas Lógicos"] }
+];
+
+const projetos = [
+  {
+    nome: "Lista de Tarefas",
+    descricao: "Adiciona, conclui e remove tarefas. A lista fica salva no navegador e volta igual quando a página é aberta de novo.",
+    categorias: ["DOM"],
+    tags: ["DOM", "localStorage", "eventos"],
+    codigo: 'const salvar = () =>\n  localStorage.setItem("tarefas", JSON.stringify(tarefas));\n\nconst carregar = () =>\n  JSON.parse(localStorage.getItem("tarefas") ?? "[]");'
+  },
+  {
+    nome: "Calculadora de Média",
+    descricao: "Recebe notas e pesos de uma disciplina e calcula a média ponderada, mostrando quanto falta para atingir a nota de aprovação.",
+    categorias: ["Lógica"],
+    tags: ["funções", "reduce", "formulários"],
+    codigo: 'const soma = (lista, f) => lista.reduce((t, n) => t + f(n), 0);\n\nconst media = soma(notas, n => n.valor * n.peso)\n            / soma(notas, n => n.peso);'
+  },
+  {
+    nome: "Previsão do Tempo",
+    descricao: "Busca o clima de uma cidade digitada pelo usuário em uma API pública e exibe temperatura e condição, com mensagem clara quando a cidade não existe.",
+    categorias: ["API"],
+    tags: ["fetch", "async/await", "JSON"],
+    codigo: 'const resp = await fetch(url);\nif (!resp.ok) throw new Error("Cidade não encontrada");\nconst dados = await resp.json();'
+  },
+  {
+    nome: "Jogo da Memória",
+    descricao: "Cartas viradas em pares, contador de jogadas e reinício do tabuleiro. As cartas são embaralhadas a cada partida.",
+    categorias: ["DOM", "Jogos"],
+    tags: ["DOM", "arrays", "setTimeout"],
+    codigo: 'for (let i = cartas.length - 1; i > 0; i--) {\n  const j = Math.floor(Math.random() * (i + 1));\n  [cartas[i], cartas[j]] = [cartas[j], cartas[i]];\n}'
+  },
+  {
+    nome: "Pomodoro",
+    descricao: "Cronômetro de foco com ciclos de 25 minutos de estudo e 5 de pausa, com botões de iniciar, pausar e zerar.",
+    categorias: ["DOM", "Jogos"],
+    tags: ["setInterval", "tempo", "estado"],
+    codigo: 'const mmss = s =>\n  `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;\n\nconst id = setInterval(() => {\n  if (--restante === 0) clearInterval(id);\n  tela.textContent = mmss(restante);\n}, 1000);'
+  },
+  {
+    nome: "Organizador de Arquivos",
+    descricao: "Script em Python que lê uma pasta bagunçada e move cada arquivo para uma subpasta com o nome da sua extensão (pdf, jpg, txt e assim por diante).",
+    categorias: ["Python"],
+    tags: ["Python", "pathlib", "automação"],
+    codigo: 'for arquivo in Path(pasta).iterdir():\n    if arquivo.is_file():\n        tipo = arquivo.suffix.lstrip(".").lower() or "sem_extensao"\n        (arquivo.parent / tipo).mkdir(exist_ok=True)\n        arquivo.rename(arquivo.parent / tipo / arquivo.name)'
+  },
+  {
+    nome: "Gerador de Senhas",
+    descricao: "Cria senhas aleatórias com o tamanho escolhido, misturando letras, números e símbolos, usando o módulo seguro da biblioteca padrão.",
+    categorias: ["Python", "Lógica"],
+    tags: ["Python", "secrets", "strings"],
+    codigo: 'alfabeto = string.ascii_letters + string.digits + "!@#$%"\nsenha = "".join(secrets.choice(alfabeto) for _ in range(tamanho))'
+  },
+  {
+    nome: "Cadastro de Alunos",
+    descricao: "Sistema em PHP com formulário para cadastrar, listar, editar e excluir alunos, guardando os dados em uma tabela MySQL.",
+    categorias: ["PHP", "SQL"],
+    tags: ["PHP", "SQL", "CRUD"],
+    codigo: '$stmt = $pdo->prepare("INSERT INTO alunos (nome, email) VALUES (?, ?)");\n$stmt->execute([$nome, $email]);'
+  }
+];
+
+/* Utilitário */
+const el = (tag, props = {}, ...filhos) => {
+  const n = document.createElement(tag);
+  Object.assign(n, props);
+  filhos.forEach(f => n.append(f));
+  return n;
+};
+
+/* Tema claro e escuro */
+(function tema() {
+  const raiz = document.documentElement;
+  const btn = document.getElementById("tema");
+  const escuro = () => raiz.dataset.theme
+    ? raiz.dataset.theme === "dark"
+    : matchMedia("(prefers-color-scheme: dark)").matches;
+  try {
+    const salvo = localStorage.getItem("tema");
+    if (salvo === "dark" || salvo === "light") raiz.dataset.theme = salvo;
+  } catch (e) {}
+  const rotular = () => { btn.textContent = escuro() ? "Tema claro" : "Tema escuro"; };
+  btn.addEventListener("click", () => {
+    raiz.dataset.theme = escuro() ? "light" : "dark";
+    try { localStorage.setItem("tema", raiz.dataset.theme); } catch (e) {}
+    rotular();
+  });
+  rotular();
+})();
+
+/* Habilidades */
+const skills = document.getElementById("skills");
+habilidades.forEach(g => {
+  skills.append(
+    el("div", { className: "skill-group" },
+      el("h3", { textContent: g.grupo }),
+      el("div", { className: "chips" }, ...g.itens.map(i => el("span", { className: "chip", textContent: i })))
+    )
+  );
+});
+
+/* Projetos com filtro */
+const grid = document.getElementById("projetos-grid");
+const filtros = document.getElementById("filtros");
+const categorias = ["Todos", ...new Set(projetos.flatMap(p => p.categorias))];
+const contador = el("span", { className: "count" });
+let filtroAtivo = "Todos";
+
+function desenharProjetos() {
+  grid.replaceChildren();
+  const lista = projetos.filter(p => filtroAtivo === "Todos" || p.categorias.includes(filtroAtivo));
+  lista.forEach(p => {
+    grid.append(
+      el("article", { className: "card" },
+        el("h3", { textContent: p.nome }),
+        el("p", { textContent: p.descricao }),
+        el("div", { className: "chips" }, ...p.tags.map(t => el("span", { className: "chip", textContent: t }))),
+        el("details", {},
+          el("summary", { textContent: "Ver trecho de código" }),
+          el("pre", {}, el("code", { textContent: p.codigo }))
+        )
+      )
+    );
+  });
+  contador.textContent = lista.length + (lista.length === 1 ? " projeto" : " projetos");
+  filtros.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cat === filtroAtivo)));
+}
+
+categorias.forEach(c => {
+  const b = el("button", { className: "filter", type: "button", textContent: c });
+  b.dataset.cat = c;
+  b.addEventListener("click", () => { filtroAtivo = c; desenharProjetos(); });
+  filtros.append(b);
+});
+filtros.append(contador);
+desenharProjetos();
+
+/* Contato (aparece quando houver links em "perfil") */
+(function contato() {
+  const links = document.getElementById("contato-links");
+  const itens = [];
+  if (perfil.github) itens.push(el("a", { className: "btn", href: perfil.github, target: "_blank", rel: "noopener", textContent: "GitHub" }));
+  if (perfil.linkedin) itens.push(el("a", { className: "btn ghost", href: perfil.linkedin, target: "_blank", rel: "noopener", textContent: "LinkedIn" }));
+  if (perfil.email) {
+    const btn = el("button", { className: "btn ghost", type: "button", textContent: "Copiar e-mail" });
+    const end = el("span", { className: "addr", textContent: perfil.email });
+    btn.addEventListener("click", () => {
+      const ok = () => { btn.textContent = "E-mail copiado"; setTimeout(() => { btn.textContent = "Copiar e-mail"; }, 2000); };
+      const selecionar = () => { const r = document.createRange(); r.selectNodeContents(end); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(perfil.email).then(ok, selecionar); else selecionar();
+    });
+    itens.push(btn, end);
+  }
+  if (itens.length) {
+    links.append(...itens);
+    document.getElementById("contato").hidden = false;
+    document.getElementById("nav-contato").hidden = false;
+  }
+})();
+
+document.getElementById("rodape-ano").textContent = "Portfólio · " + new Date().getFullYear();
+</script>
+</body>
+</html>
